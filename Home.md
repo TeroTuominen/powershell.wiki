@@ -1,5 +1,5 @@
-`
-# Haetaan aktiiviset käyttäjätunnukset, jotka eivät ole palvelutunnuksia
+
+`# Haetaan aktiiviset käyttäjätunnukset, jotka eivät ole palvelutunnuksia`
 
 # Muuttujat, näiden avulla määritellään, mitä haetaan ja mihin tallennetaan
 $Base = "CN=Users,DC=sysmaintenance,DC=intra"
