@@ -1,5 +1,5 @@
-
-`# Haetaan aktiiviset käyttäjätunnukset, jotka eivät ole palvelutunnuksia
+```
+# Haetaan aktiiviset käyttäjätunnukset, jotka eivät ole palvelutunnuksia
 
 # Muuttujat, näiden avulla määritellään, mitä haetaan ja mihin tallennetaan
 $Base = "CN=Users,DC=sysmaintenance,DC=intra"
@@ -32,5 +32,5 @@ foreach ($UserAccount in $UserAccounts)
 $Results | Export-Csv -Path $OutPutFile -Delimiter ";" -Encoding Unicode
 
 # Ilmoitetaan, kun kaikki on valmista
-write-warning -Message "Käyttäjät tallennettu tiedostoon $OutputFile"`
-`
+write-warning -Message "Käyttäjät tallennettu tiedostoon $OutputFile"
+```
