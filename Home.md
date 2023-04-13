@@ -1,4 +1,4 @@
-```poweshell
+```powershell
 # Haetaan aktiiviset käyttäjätunnukset, jotka eivät ole palvelutunnuksia
 
 # Muuttujat, näiden avulla määritellään, mitä haetaan ja mihin tallennetaan
