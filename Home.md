@@ -68,6 +68,7 @@ foreach ($UserAccount in $UserAccounts)
     $Worker.Sukunimi = $UserAccount.Surname
     $Worker.Tyohuone = $UserAccount.Office
     $Worker.Puhelin = $UserAccount.OfficePhone
+    #lisätään uusi objekti tulosvektoriin
     $Results = $Results + $Worker
 }
 
