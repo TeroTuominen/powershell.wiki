@@ -82,7 +82,7 @@ write-warning -Message "Käyttäjät tallennettu tiedostoon $OutputFile"
 
 Seuraavan skriptin avulla voi luoda käyttäjätunnuksia CSV-tiedoston perusteella.
 
-```
+```powershell
 # Skripti, joka luo käyttäjätunnukset AD:n hakemistoon
 # ====================================================
 
