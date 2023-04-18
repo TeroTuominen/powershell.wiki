@@ -78,3 +78,29 @@ $Results | Export-Csv -Path $OutPutFile -Delimiter ";" -Encoding Unicode
 # Ilmoitetaan, kun kaikki on valmista
 write-warning -Message "Käyttäjät tallennettu tiedostoon $OutputFile"
 ```
+# Käyttäjätilien luominen CSV-tiedostosta
+
+Seuraavan skriptin avulla voi luoda käyttäjätunnuksia CSV-tiedoston perusteella.
+
+```
+# Skripti, joka luo käyttäjätunnukset AD:n hakemistoon
+# ====================================================
+
+# CSV-tiedosto on tallennettu Documents-hakemistoon
+$Polku = "C:\Users\Administrator\Documents\"
+
+# Kysytään CSV-tiedoston nimi
+$CsvTiedosto = Read-Host -Prompt "Anna tiedoston nimi"
+
+#Luodaan polku tiedostoon ja luetaan csv-tiedosto objektilistaan
+$ListanPolku = $Polku + $CsvTiedosto
+$Lista = Import-Csv -Path $ListanPolku -Delimiter ";" -Encoding Default
+
+
+# Määritellään käyttäjän ensimmäinen salasana
+$Salasana = ConvertTo-SecureString -String "Q2werty" -AsPlainText -Force
+
+$Lista | New-ADUser -AccountPassword $Salasana -Enabled 1 -ChangePasswordAtLogon 1
+
+write-warning -Message "Luotiin uusia käyttäjiä $Lista.count"
+```
