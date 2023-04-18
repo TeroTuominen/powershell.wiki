@@ -100,7 +100,9 @@ $Lista = Import-Csv -Path $ListanPolku -Delimiter ";" -Encoding Default
 # Määritellään käyttäjän ensimmäinen salasana
 $Salasana = ConvertTo-SecureString -String "Q2werty" -AsPlainText -Force
 
+$Määrä = $Lista.Count
+
 $Lista | New-ADUser -AccountPassword $Salasana -Enabled 1 -ChangePasswordAtLogon 1
 
-write-warning -Message "Luotiin uusia käyttäjiä $Lista.count"
+write-warning -Message "Luotiin uusia käyttäjiä $Määrä""
 ```
